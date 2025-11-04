@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" layout:decorate="~(layout)">
+
+<head>
+	<meta charset="UTF-8" />
+	<title>Listado de Operaciones</title>
+</head>
+
+<body>
+	<div id="contenido">
+		<div class="card card-primary card-outline mb-4">
+			<div class="card">
+				<div class="card-header">Listado de Operaciones</div>
+				<div class="card-body">
+					<table class="table table-hover table-bordered table-sm">
+						<thead>
+							<tr>
+								<th>
+									<center>
+										<strong> Id </strong>
+									</center>
+								</th>
+								<th>
+									<center>
+										<strong> Nombre </strong>
+									</center>
+								</th>
+								<th>
+									<center>
+										<strong> Apellido </strong>
+									</center>
+								</th>
+								<th>
+									<center>
+										<strong> Dni </strong>
+									</center>
+								</th>
+								<th>
+									<center>
+										<strong> Direccion </strong>
+									</center>
+								</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr th:each="lpersona:${yo}">
+								<td align="center" th:text="${lpersona.Id}"></td>
+								<td align="center" th:text="${lpersona.Nombre}"></td>
+								<td align="center" th:text="${lpersona.Apellido}"></td>
+								<td align="center" th:text="${lpersona.Dni}"></td>
+								<td align="center" th:text="${lpersona.Direccion}"></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<div class="card-footer">Empresa de Construccion Selima S.A</div>
+			</div>
+		</div>
+	</div>
+</body>
+
+</html>

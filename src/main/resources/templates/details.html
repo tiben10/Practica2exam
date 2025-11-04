@@ -1,0 +1,82 @@
+<html xmlns:th="http://www.thymeleaf.org" layout:decore="~{layout}">
+
+<head>
+	<meta charset="UTF-8" />
+	<title>Editar Personas</title>
+</head>
+
+<body>
+	<div id="contenido">
+		<div class="card card-warning card-outline mb-4">
+			<div class="card">
+				<div class="card-header">
+					<i date-lte-icon="collapse" class="bi bi-eye-fill"></i>
+					Detalle Personas
+				</div>
+				<div class="card-body">
+
+					<form th:action="@{/details}" th:object="${mMarycielo}" method="post" id="formOperacion"
+						onsubmit="DetailsOperacion(event)">
+						<div class="row">
+							<div class="col-md-2">
+								<br><br><br><br>
+								<div class="info-box">
+									<span class="info-box-icon text-bg-warning shadow-sm">
+										<i class="bi bi-eye-fill text-white"></i>
+
+									</span>
+									<div class="info-box-content">
+										<span class="info-box-text">Detalle</span>
+									</div>
+								</div>
+							</div>
+							<div class="col-md-5">
+								<div class="form-group">
+									<label>Id</label>
+									<input type="text" th:field="*{mId}" class="form-control" readonly>
+								</div>
+								<div class="form-group">
+									<label>Nombre</label>
+									<input type="text" th:field="*{mNombre}" class="form-control"
+										placeholder="Ingresar Nombre de la persona" required />
+								</div>
+								<div class="form-group">
+									<label>Apellido</label>
+									<input type="text" th:field="*{mApellido}" class="form-control"
+										placeholder="Ingresar apellido de la persona" />
+								</div>
+								<div class="form-group">
+									<label>Dni</label>
+									<input type="text" th:field="*{mDni}" class="form-control"
+										placeholder="Ingresar el Dni de la persona">
+								</div>
+								<div class="form-group">
+									<label>Direccion</label>
+									<input type="text" th:field="*{mDireccion}" class="form-control"
+										placeholder="Ingresar Direccion" required />
+								</div>
+								<br>
+								<div class="form-group">
+									<!--<button class="btn btn-warning btn-sm" type="submit">
+										<i class="bi bi-floppy">Guardar</i>
+								      </button>-->
+									<a class="btn btn-primary btn-sm" role="button" onclick="cargarVista('/listar')">
+										<i class="bi bi-justify"></i>Listar
+									</a>
+								</div>
+							</div>
+						</div>
+						<!--<input type="hidden" th:field="*{mIdOperacion}"/>-->
+					</form>
+				</div>
+				<div class="card-footer">
+					Registre sus Personas
+					<a href="#" class="link-primary">Derechos reservados
+						Empresa de Soluciones Eficientes S.A.</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+
+</html>
